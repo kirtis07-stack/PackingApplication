@@ -1444,9 +1444,9 @@ namespace PackingApplication
             selectedSONumber = "";
             selectedWT = "";
             selectedItemTypeid = 0;
-            flowLayoutPanel1.Controls.Clear();
-            rowCount = 0;
-            AddHeader();
+            //flowLayoutPanel1.Controls.Clear();
+            //rowCount = 0;
+            //AddHeader();
 
             Log.writeMessage("BCF ResetLotValues - End : " + DateTime.Now);
         }
