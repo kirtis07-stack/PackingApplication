@@ -3423,11 +3423,11 @@ namespace PackingApplication
                 isValid = false;
             }
 
-            if (flowLayoutPanel1.Controls.Count == 1)
-            {
-                MessageBox.Show("Please add atleast one record in Pallet details", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                isValid = false;
-            }
+            //if (flowLayoutPanel1.Controls.Count == 1)
+            //{
+            //    MessageBox.Show("Please add atleast one record in Pallet details", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    isValid = false;
+            //}
             decimal spoolnum = 0;
             decimal.TryParse(spoolno.Text, out spoolnum);
             if (spoolnum == 0)
