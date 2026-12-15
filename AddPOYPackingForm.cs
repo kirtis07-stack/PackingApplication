@@ -3657,7 +3657,7 @@ namespace PackingApplication
             balanceQty = (totalSOQty - totalProdQty);
             if (balanceQty <= 0)
             {
-                DialogResult qtyresult = MessageBox.Show(balanceQty + " Quantity remaining for " + selectedSONumber + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                DialogResult qtyresult = MessageBox.Show(balanceQty + " Quantity remaining for Sale Order: " + selectedSONumber + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (qtyresult == DialogResult.Yes)
                 {
                     //isValid = true;
@@ -3667,10 +3667,18 @@ namespace PackingApplication
                     isValid = false;
                 }
             }
-            decimal newBalanceQty = balanceQty - net;
+            decimal newBalanceQty;
+            if (balanceQty < 0)
+            {
+                newBalanceQty = -(Math.Abs(balanceQty) - net);
+            }
+            else
+            {
+                newBalanceQty = balanceQty - net;
+            }
             if (newBalanceQty < 0)
             {
-                DialogResult prodbalresult = MessageBox.Show(balanceQty + " Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                DialogResult prodbalresult = MessageBox.Show(newBalanceQty + " Sale Order Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (prodbalresult == DialogResult.Yes)
                 {
                     //isValid = true;
@@ -3685,7 +3693,7 @@ namespace PackingApplication
                 balanceWTQty = (totalWTQty - totalWTProdQty);
                 if (balanceWTQty <= 0)
                 {
-                    DialogResult qtyresult = MessageBox.Show(balanceWTQty + " Quantity remaining for " + selectedWT + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                    DialogResult qtyresult = MessageBox.Show(balanceWTQty + " Quantity remaining for Winding Type: " + selectedWT + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                     if (qtyresult == DialogResult.Yes)
                     {
                         //isValid = true;
@@ -3695,10 +3703,18 @@ namespace PackingApplication
                         isValid = false;
                     }
                 }
-                decimal newBalanceWTQty = balanceWTQty - net;
+                decimal newBalanceWTQty;
+                if (balanceWTQty < 0)
+                {
+                    newBalanceWTQty = -(Math.Abs(balanceWTQty) - net);
+                }
+                else
+                {
+                    newBalanceWTQty = balanceWTQty - net;
+                }
                 if (newBalanceWTQty < 0)
                 {
-                    DialogResult prodbalresult = MessageBox.Show(balanceWTQty + " Winding Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                    DialogResult prodbalresult = MessageBox.Show(newBalanceWTQty + " Winding Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                     if (prodbalresult == DialogResult.Yes)
                     {
                         //isValid = true;
