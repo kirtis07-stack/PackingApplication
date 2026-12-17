@@ -1230,11 +1230,11 @@ namespace PackingApplication
                 qualityqty.Columns.Add(new DataGridViewTextBoxColumn { Name = "ProductionQty", DataPropertyName = "NetWt", HeaderText = "Prod Qty" });
                 qualityqty.DataSource = getProductionByQuality;
 
-                totalProdQty = 0;
-                foreach (var proditem in getProductionByQuality)
-                {
-                    totalProdQty += proditem.NetWt;
-                }
+                //totalProdQty = 0;
+                //foreach (var proditem in getProductionByQuality)
+                //{
+                //    totalProdQty += proditem.NetWt;
+                //}
                 balanceQty = (totalSOQty - totalProdQty);
                 if (balanceQty <= 0)
                 {

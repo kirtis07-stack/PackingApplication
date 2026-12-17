@@ -2689,20 +2689,14 @@ namespace PackingApplication
                 MessageBox.Show("Weight Per Cops is out of range.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 isValid = false;
             }
-            balanceQty = (totalSOQty - totalProdQty);
-            if (balanceQty <= 0)
-            {
-                DialogResult qtyresult = MessageBox.Show(balanceQty + " Quantity remaining for Sale Order: " + selectedSONumber + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                if (qtyresult == DialogResult.Yes)
-                {
-                    isValid = true;
-                }
-                else
-                {
-                    isValid = false;
-                }
-            }
+            StringBuilder warningMessage = new StringBuilder();
+
+            // 1. Sale Order Remaining Qty
+            balanceQty = totalSOQty - totalProdQty;
+
+            // 2. Sale Order Production Balance Qty
             decimal newBalanceQty;
+
             if (balanceQty < 0)
             {
                 newBalanceQty = -(Math.Abs(balanceQty) - net);
@@ -2711,47 +2705,28 @@ namespace PackingApplication
             {
                 newBalanceQty = balanceQty - net;
             }
+
             if (newBalanceQty < 0)
             {
-                DialogResult prodbalresult = MessageBox.Show(newBalanceQty + " Sale Order Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                if (prodbalresult == DialogResult.Yes)
-                {
-                    isValid = true;
-                }
-                else
+                warningMessage.AppendLine(
+                    "Sale Order :" + selectedSONumber + " | Exceed Qty: " + Math.Abs(newBalanceQty));
+            }
+
+            // Show all warnings in one popup
+            if (warningMessage.Length > 0)
+            {
+                DialogResult result = MessageBox.Show(
+                    warningMessage.ToString() +
+                    "\nDo you still want to submit?",
+                    "Confirm Submit",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (result == DialogResult.No)
                 {
                     isValid = false;
                 }
             }
-            //if (totalWTQty > 0)
-            //{
-            //    balanceWTQty = (totalWTQty - totalWTProdQty);
-            //    if (balanceWTQty <= 0)
-            //    {
-            //        DialogResult qtyresult = MessageBox.Show(balanceWTQty + " Quantity remaining for " + selectedWT + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-            //        if (qtyresult == DialogResult.Yes)
-            //        {
-            //            //isValid = true;
-            //        }
-            //        else
-            //        {
-            //            isValid = false;
-            //        }
-            //    }
-            //    decimal newBalanceWTQty = balanceWTQty - net;
-            //    if (newBalanceWTQty < 0)
-            //    {
-            //        DialogResult prodbalresult = MessageBox.Show(balanceWTQty + " Winding Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-            //        if (prodbalresult == DialogResult.Yes)
-            //        {
-            //            //isValid = true;
-            //        }
-            //        else
-            //        {
-            //            isValid = false;
-            //        }
-            //    }
-            //}
 
             Log.writeMessage("DTY ValidateForm - End : " + DateTime.Now);
             return isValid;

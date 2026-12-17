@@ -1917,11 +1917,11 @@ namespace PackingApplication
                 qualityqty.Columns.Add(new DataGridViewTextBoxColumn { Name = "ProductionQty", DataPropertyName = "NetWt", HeaderText = "Prod Qty" });
                 qualityqty.DataSource = getProductionByQuality;
 
-                //totalProdQty = 0;
-                //foreach (var proditem in getProductionByQuality)
-                //{
-                //    totalProdQty += proditem.NetWt;
-                //}
+                totalProdQty = 0;
+                foreach (var proditem in getProductionByQuality)
+                {
+                    totalProdQty += proditem.NetWt;
+                }
                 balanceQty = (totalSOQty - totalProdQty);
                 if (balanceQty <= 0)
                 {
@@ -3654,20 +3654,92 @@ namespace PackingApplication
                 MessageBox.Show("Weight Per Cops is out of range.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 isValid = false;
             }
-            balanceQty = (totalSOQty - totalProdQty);
-            if (balanceQty <= 0)
-            {
-                DialogResult qtyresult = MessageBox.Show(balanceQty + " Quantity remaining for Sale Order: " + selectedSONumber + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                if (qtyresult == DialogResult.Yes)
-                {
-                    //isValid = true;
-                }
-                else
-                {
-                    isValid = false;
-                }
-            }
+            //balanceQty = (totalSOQty - totalProdQty);
+            //if (balanceQty <= 0)
+            //{
+            //    DialogResult qtyresult = MessageBox.Show(balanceQty + " Quantity remaining for Sale Order: " + selectedSONumber + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            //    if (qtyresult == DialogResult.Yes)
+            //    {
+            //        //isValid = true;
+            //    }
+            //    else
+            //    {
+            //        isValid = false;
+            //    }
+            //}
+            //decimal newBalanceQty;
+            //if (balanceQty < 0)
+            //{
+            //    newBalanceQty = -(Math.Abs(balanceQty) - net);
+            //}
+            //else
+            //{
+            //    newBalanceQty = balanceQty - net;
+            //}
+            //if (newBalanceQty < 0)
+            //{
+            //    DialogResult prodbalresult = MessageBox.Show(newBalanceQty + " Sale Order Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            //    if (prodbalresult == DialogResult.Yes)
+            //    {
+            //        //isValid = true;
+            //    }
+            //    else
+            //    {
+            //        isValid = false;
+            //    }
+            //}
+            //if(totalWTQty > 0)
+            //{
+            //    balanceWTQty = (totalWTQty - totalWTProdQty);
+            //    if (balanceWTQty <= 0)
+            //    {
+            //        DialogResult qtyresult = MessageBox.Show(balanceWTQty + " Quantity remaining for Winding Type: " + selectedWT + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            //        if (qtyresult == DialogResult.Yes)
+            //        {
+            //            //isValid = true;
+            //        }
+            //        else
+            //        {
+            //            isValid = false;
+            //        }
+            //    }
+            //    decimal newBalanceWTQty;
+            //    if (balanceWTQty < 0)
+            //    {
+            //        newBalanceWTQty = -(Math.Abs(balanceWTQty) - net);
+            //    }
+            //    else
+            //    {
+            //        newBalanceWTQty = balanceWTQty - net;
+            //    }
+            //    if (newBalanceWTQty < 0)
+            //    {
+            //        DialogResult prodbalresult = MessageBox.Show(newBalanceWTQty + " Winding Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            //        if (prodbalresult == DialogResult.Yes)
+            //        {
+            //            //isValid = true;
+            //        }
+            //        else
+            //        {
+            //            isValid = false;
+            //        }
+            //    }
+            //}
+            StringBuilder warningMessage = new StringBuilder();
+
+            // 1. Sale Order Remaining Qty
+            balanceQty = totalSOQty - totalProdQty;
+
+            //if (balanceQty <= 0)
+            //{
+            //    warningMessage.AppendLine(
+            //        "Sale Order: " + selectedSONumber +
+            //        " | Exceed Qty: " + balanceQty);
+            //}
+
+            // 2. Sale Order Production Balance Qty
             decimal newBalanceQty;
+
             if (balanceQty < 0)
             {
                 newBalanceQty = -(Math.Abs(balanceQty) - net);
@@ -3676,34 +3748,28 @@ namespace PackingApplication
             {
                 newBalanceQty = balanceQty - net;
             }
+
             if (newBalanceQty < 0)
             {
-                DialogResult prodbalresult = MessageBox.Show(newBalanceQty + " Sale Order Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                if (prodbalresult == DialogResult.Yes)
-                {
-                    //isValid = true;
-                }
-                else
-                {
-                    isValid = false;
-                }
+                warningMessage.AppendLine(
+                    "Sale Order :" + selectedSONumber + " | Exceed Qty: " + Math.Abs(newBalanceQty));
             }
-            if(totalWTQty > 0)
+
+            // 3. Winding Type Remaining Qty
+            if (totalWTQty > 0)
             {
-                balanceWTQty = (totalWTQty - totalWTProdQty);
-                if (balanceWTQty <= 0)
-                {
-                    DialogResult qtyresult = MessageBox.Show(balanceWTQty + " Quantity remaining for Winding Type: " + selectedWT + ". Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                    if (qtyresult == DialogResult.Yes)
-                    {
-                        //isValid = true;
-                    }
-                    else
-                    {
-                        isValid = false;
-                    }
-                }
+                balanceWTQty = totalWTQty - totalWTProdQty;
+
+                //if (balanceWTQty <= 0)
+                //{
+                //    warningMessage.AppendLine(
+                //        "Winding Type: " + selectedWT +
+                //        " | Exceed Qty: " + balanceWTQty);
+                //}
+
+                // 4. Winding Production Balance Qty
                 decimal newBalanceWTQty;
+
                 if (balanceWTQty < 0)
                 {
                     newBalanceWTQty = -(Math.Abs(balanceWTQty) - net);
@@ -3712,20 +3778,29 @@ namespace PackingApplication
                 {
                     newBalanceWTQty = balanceWTQty - net;
                 }
+
                 if (newBalanceWTQty < 0)
                 {
-                    DialogResult prodbalresult = MessageBox.Show(newBalanceWTQty + " Winding Production Balance Qty remaining. Do you still want to submit?", "Confirm Submit", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                    if (prodbalresult == DialogResult.Yes)
-                    {
-                        //isValid = true;
-                    }
-                    else
-                    {
-                        isValid = false;
-                    }
+                    warningMessage.AppendLine(
+                        "Winding Type :" + selectedWT +" | Exceed Qty: " + Math.Abs(newBalanceWTQty));
                 }
             }
-            
+
+            // Show all warnings in one popup
+            if (warningMessage.Length > 0)
+            {
+                DialogResult result = MessageBox.Show(
+                    warningMessage.ToString() +
+                    "\nDo you still want to submit?",
+                    "Confirm Submit",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (result == DialogResult.No)
+                {
+                    isValid = false;
+                }
+            }
 
             Log.writeMessage("POY ValidateForm - End : " + DateTime.Now);
 
