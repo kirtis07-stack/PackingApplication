@@ -96,7 +96,7 @@ namespace PackingApplication
         short selectedItemTypeid = 0;
         short selectedMainItemTypeid = 0;
         ProductionPrintSlipRequest slipRequest = new ProductionPrintSlipRequest();
-        private Panel _editingPanel = null;
+        private System.Windows.Forms.Panel _editingPanel = null;
         int selectedWeightScaleId = 0;
         public AddPOYPackingForm()
         {
@@ -770,9 +770,9 @@ namespace PackingApplication
 
                 rowCount++;
 
-                Panel rowPanel = new Panel();
-                rowPanel.Size = new Size(width, 25);
-                rowPanel.BorderStyle = BorderStyle.None;
+                System.Windows.Forms.Panel rowPanel = new System.Windows.Forms.Panel();
+                rowPanel.Size = new System.Drawing.Size(width, 25);
+                rowPanel.BorderStyle = System.Windows.Forms.BorderStyle.None;
 
                 rowPanel.Paint += (s, pe) =>
                 {
@@ -791,12 +791,12 @@ namespace PackingApplication
                 System.Windows.Forms.Label lblSrNo = new System.Windows.Forms.Label() { Text = rowCount.ToString(), Width = 20, Location = new System.Drawing.Point(2, 0), Font = FontManager.GetFont(7F, FontStyle.Regular) };
 
                 // Item Name
-                System.Windows.Forms.Label lblItem = new System.Windows.Forms.Label() { Name = "lblItemName", Text = selectedItem.Name, AutoSize = false, Width = 240, MaximumSize = new Size(280, 240), Location = new System.Drawing.Point(40, 2), Font = FontManager.GetFont(7F, FontStyle.Regular), Tag = selectedItem.ItemId, TextAlign = ContentAlignment.TopLeft };
-                lblItem.Height = TextRenderer.MeasureText(lblItem.Text, lblItem.Font, new Size(lblItem.Width, int.MaxValue), TextFormatFlags.WordBreak).Height;
+                System.Windows.Forms.Label lblItem = new System.Windows.Forms.Label() { Name = "lblItemName", Text = selectedItem.Name, AutoSize = false, Width = 240, MaximumSize = new System.Drawing.Size(280, 240), Location = new System.Drawing.Point(40, 2), Font = FontManager.GetFont(7F, FontStyle.Regular), Tag = selectedItem.ItemId, TextAlign = ContentAlignment.TopLeft };
+                lblItem.Height = System.Windows.Forms.TextRenderer.MeasureText(lblItem.Text, lblItem.Font, new System.Drawing.Size(lblItem.Width, int.MaxValue), System.Windows.Forms.TextFormatFlags.WordBreak).Height;
                 // Qty
                 System.Windows.Forms.Label lblQty = new System.Windows.Forms.Label() { Text = palletDetail.Quantity.ToString(), Width = 50, Location = new System.Drawing.Point(310, 0), Font = FontManager.GetFont(7F, FontStyle.Regular) };
                 // Edit Button
-                System.Windows.Forms.Button btnEdit = new System.Windows.Forms.Button() { Text = "", Size = new Size(20, 20), Location = new System.Drawing.Point(360, 0), Font = FontManager.GetFont(7F, FontStyle.Regular), BackColor = Color.FromArgb(230, 240, 255), ForeColor = Color.FromArgb(51, 133, 255), Tag = new Tuple<ItemResponse, System.Windows.Forms.Label>(selectedItem, lblQty), FlatStyle = FlatStyle.Flat,
+                System.Windows.Forms.Button btnEdit = new System.Windows.Forms.Button() { Text = "", Size = new System.Drawing.Size(20, 20), Location = new System.Drawing.Point(360, 0), Font = FontManager.GetFont(7F, FontStyle.Regular), BackColor = Color.FromArgb(230, 240, 255), ForeColor = Color.FromArgb(51, 133, 255), Tag = new Tuple<ItemResponse, System.Windows.Forms.Label>(selectedItem, lblQty), FlatStyle = System.Windows.Forms.FlatStyle.Flat,
                     Image = _cmethod.ResizeImage(Properties.Resources.icons8_edit_48, 16, 16), // your image
                     ImageAlign = ContentAlignment.MiddleCenter,
                 };
@@ -2684,7 +2684,7 @@ namespace PackingApplication
             {
                 // Prevent duplicate item (except current row)
                 bool duplicate = flowLayoutPanel1.Controls
-                    .OfType<Panel>()
+                    .OfType<System.Windows.Forms.Panel>()
                     .Skip(1)
                     .Any(p =>
                         p != _editingPanel &&
@@ -2767,7 +2767,7 @@ namespace PackingApplication
                 //    });
 
                 bool alreadyExists = flowLayoutPanel1.Controls
-                                    .OfType<Panel>().Skip(1)
+                                    .OfType<System.Windows.Forms.Panel>().Skip(1)
                                     .Any(p =>
                                             p.Tag is Tuple<ItemResponse, System.Windows.Forms.Label> t &&
                                             t.Item1.ItemId == selectedItem.ItemId);
@@ -2810,9 +2810,9 @@ namespace PackingApplication
                 {
                     rowCount++;
 
-                    Panel rowPanel = new Panel();
-                    rowPanel.Size = new Size(width, 25);
-                    rowPanel.BorderStyle = BorderStyle.None;
+                    System.Windows.Forms.Panel rowPanel = new System.Windows.Forms.Panel();
+                    rowPanel.Size = new System.Drawing.Size(width, 25);
+                    rowPanel.BorderStyle = System.Windows.Forms.BorderStyle.None;
 
                     rowPanel.Paint += (s, pe) =>
                     {
@@ -2996,7 +2996,7 @@ namespace PackingApplication
             int srNo = 1;
             int y = 35;
 
-            foreach (Panel row in flowLayoutPanel1.Controls.OfType<Panel>().Skip(1))
+            foreach (System.Windows.Forms.Panel row in flowLayoutPanel1.Controls.OfType<System.Windows.Forms.Panel>().Skip(1))
             {
                 row.Location = new System.Drawing.Point(0, y);
                 var lbl = row.Controls.OfType<System.Windows.Forms.Label>().FirstOrDefault();
@@ -3018,7 +3018,7 @@ namespace PackingApplication
         {
             Log.writeMessage("POY AddHeader - Start : " + DateTime.Now);
 
-            Panel headerPanel = new Panel();
+            System.Windows.Forms.Panel headerPanel = new System.Windows.Forms.Panel();
             headerPanel.Size = new Size(flowLayoutPanel1.ClientSize.Width, 20);
             headerPanel.BackColor = Color.Transparent;
             //headerPanel.Paint += (s, pe) =>
@@ -3136,7 +3136,7 @@ namespace PackingApplication
             var btn = sender as System.Windows.Forms.Button;
             if (btn == null) return;
 
-            Panel rowPanel = btn.Parent as Panel;
+            System.Windows.Forms.Panel rowPanel = btn.Parent as System.Windows.Forms.Panel;
             if (rowPanel == null) return;
 
             _editingPanel = rowPanel;
@@ -3391,7 +3391,7 @@ namespace PackingApplication
                 foreach (Control ctrl in flowLayoutPanel1.Controls)
                 {
                     ProductionPalletDetailsRequest pallet = new ProductionPalletDetailsRequest();
-                    if (ctrl is Panel panel && panel.Tag is Tuple<ItemResponse, System.Windows.Forms.Label> tagData)
+                    if (ctrl is System.Windows.Forms.Panel panel && panel.Tag is Tuple<ItemResponse, System.Windows.Forms.Label> tagData)
                     {
                         pallet.PalletId = tagData.Item1.ItemId;
                         pallet.Quantity = Convert.ToInt32(tagData.Item2.Text);

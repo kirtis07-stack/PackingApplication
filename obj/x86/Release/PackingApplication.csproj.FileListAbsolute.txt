@@ -135,3 +135,12 @@ D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Release\Pack
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Release\PackingA.5D2CC269.Up2Date
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Release\PackingApplication.exe
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Release\PackingApplication.pdb
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\PdfSharpCore.dll
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\SixLabors.Fonts.dll
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\SixLabors.ImageSharp.dll
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\Velopack.dll
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\SixLabors.Fonts.xml
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\SixLabors.ImageSharp.xml
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\Velopack.xml
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\de\PdfSharpCore.resources.dll
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Release\PackingApplication.PrintSlip.resources

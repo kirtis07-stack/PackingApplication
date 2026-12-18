@@ -18,6 +18,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Velopack;
 
 namespace PackingApplication
 {
@@ -34,6 +35,7 @@ namespace PackingApplication
             Log.writeMessage("Login - Start : " + DateTime.Now);
 
             InitializeComponent();
+            Shown += Login_Shown;
             getYearList();
             ApplyFonts();
 
@@ -51,6 +53,27 @@ namespace PackingApplication
             passwrd.Text = "Sanket@123";
 
             Log.writeMessage("Login - End : " + DateTime.Now);
+        }
+
+        private async void Login_Shown(object sender, EventArgs e)
+        {
+            try
+            {
+                var mgr = new UpdateManager("http://182.70.117.20:54265/Release/");
+                if (!mgr.IsInstalled) return;
+
+                var update = await mgr.CheckForUpdatesAsync();
+                if (update == null) return;
+
+                Enabled = false;   // blocks login while updating
+                await mgr.DownloadUpdatesAsync(update);
+                mgr.ApplyUpdatesAndRestart(update);
+            }
+            catch (Exception ex)
+            {
+                Enabled = true;
+                MessageBox.Show("Update failed: " + ex.Message);
+            }
         }
 
         private void ApplyFonts()

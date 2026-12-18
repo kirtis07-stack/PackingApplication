@@ -14,6 +14,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using ComboBox = System.Windows.Forms.ComboBox;
 
 namespace PackingApplication
 {
@@ -30,6 +31,7 @@ namespace PackingApplication
         private Form activeChild = null;
         private static Logger Log = Logger.GetLogger();
         private PrintSlip printSlipForm;
+        private bool wasMinimized = false;
 
         // Windows menu
         ToolStripMenuItem windows = new ToolStripMenuItem("Windows")
@@ -42,6 +44,7 @@ namespace PackingApplication
             Log.writeMessage("AdminAccount - Start : " + DateTime.Now);
 
             InitializeComponent();
+            this.Resize += AdminAccount_Resize;
             this.Text = "Packing";
 
             headerPanel = new Panel
@@ -521,6 +524,7 @@ namespace PackingApplication
                 existing.WindowState = FormWindowState.Normal;
                 existing.Show();
                 existing.BringToFront();
+                existing.Activate();
                 if (existing is PrintSlip printSlip)
                 {
                     printSlip.SetPackingType();
@@ -556,7 +560,7 @@ namespace PackingApplication
             activeChild.WindowState = FormWindowState.Normal;
             // Handle removal on close
             child.FormClosed += Child_FormClosed;
-
+            child.Activated += ChildForm_Activated;
             child.Show();
             child.BringToFront();
 
@@ -894,89 +898,89 @@ namespace PackingApplication
             Log.writeMessage("AdminAccount HighlightMenuItem - End : " + DateTime.Now);
         }
 
-        private void AddMinimizedFormToMenu(string formKey)
-        {
-            Log.writeMessage("AdminAccount AddMinimizedFormToMenu - Start : " + DateTime.Now);
+        //private void AddMinimizedFormToMenu(string formKey)
+        //{
+        //    Log.writeMessage("AdminAccount AddMinimizedFormToMenu - Start : " + DateTime.Now);
 
-            ToolStripMenuItem item = new ToolStripMenuItem(formKey);
-            item.Click += (s, e) =>
-            {
-                Form frm = openForms[formKey];
+        //    ToolStripMenuItem item = new ToolStripMenuItem(formKey);
+        //    item.Click += (s, e) =>
+        //    {
+        //        Form frm = openForms[formKey];
 
-                if (activeChild != null && activeChild != frm)
-                    activeChild.Hide();
+        //        if (activeChild != null && activeChild != frm)
+        //            activeChild.Hide();
 
-                activeChild = frm;
-                frm.WindowState = FormWindowState.Maximized;
-                this.Text = frm.Tag.ToString();
-                frm.Show();
-                frm.BringToFront();
-            };
-            item.Font = FontManager.GetFont(8, FontStyle.Regular);
-            windows.DropDownItems.Add(item);
+        //        activeChild = frm;
+        //        frm.WindowState = FormWindowState.Maximized;
+        //        this.Text = frm.Tag.ToString();
+        //        frm.Show();
+        //        frm.BringToFront();
+        //    };
+        //    item.Font = FontManager.GetFont(8, FontStyle.Regular);
+        //    windows.DropDownItems.Add(item);
 
-            Log.writeMessage("AdminAccount AddMinimizedFormToMenu - End : " + DateTime.Now);
-        }
+        //    Log.writeMessage("AdminAccount AddMinimizedFormToMenu - End : " + DateTime.Now);
+        //}
 
-        private void MinimizedFormMenu_Click(object sender, EventArgs e)
-        {
-            Log.writeMessage("AdminAccount MinimizedFormMenu_Click - Start : " + DateTime.Now);
+        //private void MinimizedFormMenu_Click(object sender, EventArgs e)
+        //{
+        //    Log.writeMessage("AdminAccount MinimizedFormMenu_Click - Start : " + DateTime.Now);
 
-            var menuItem = sender as ToolStripMenuItem;
-            var form = menuItem?.Tag as Form;
-            if (form != null)
-            {
-                RestoreForm(form);
-            }
+        //    var menuItem = sender as ToolStripMenuItem;
+        //    var form = menuItem?.Tag as Form;
+        //    if (form != null)
+        //    {
+        //        RestoreForm(form);
+        //    }
 
-            Log.writeMessage("AdminAccount MinimizedFormMenu_Click - End : " + DateTime.Now);
-        }
+        //    Log.writeMessage("AdminAccount MinimizedFormMenu_Click - End : " + DateTime.Now);
+        //}
 
-        private void RestoreForm(Form form)
-        {
-            Log.writeMessage("AdminAccount RestoreForm - Start : " + DateTime.Now);
+        //private void RestoreForm(Form form)
+        //{
+        //    Log.writeMessage("AdminAccount RestoreForm - Start : " + DateTime.Now);
 
-            // Hide currently active form
-            if (activeForm != null && activeForm != form)
-                activeForm.WindowState = FormWindowState.Minimized;
-            form.WindowState = FormWindowState.Normal;
-            form.Activate();
+        //    // Hide currently active form
+        //    if (activeForm != null && activeForm != form)
+        //        activeForm.WindowState = FormWindowState.Minimized;
+        //    form.WindowState = FormWindowState.Normal;
+        //    form.Activate();
 
-            activeForm = form;
+        //    activeForm = form;
 
-            Log.writeMessage("AdminAccount RestoreForm - End : " + DateTime.Now);
-        }
+        //    Log.writeMessage("AdminAccount RestoreForm - End : " + DateTime.Now);
+        //}
 
-        private void OpenForm<T>(string title) where T : Form, new()
-        {
-            Log.writeMessage("AdminAccount OpenForm - Start : " + DateTime.Now);
+        //private void OpenForm<T>(string title) where T : Form, new()
+        //{
+        //    Log.writeMessage("AdminAccount OpenForm - Start : " + DateTime.Now);
 
-            string formKey = typeof(T).Name;
+        //    string formKey = typeof(T).Name;
 
-            // Create or restore form
-            var form = openForms.ContainsKey(formKey)
-                ? openForms[formKey]
-                : new T();
+        //    // Create or restore form
+        //    var form = openForms.ContainsKey(formKey)
+        //        ? openForms[formKey]
+        //        : new T();
 
-            form.Tag = title; // Store title for restore
+        //    form.Tag = title; // Store title for restore
 
-            LoadFormInContent(form, formKey);
-            this.Text = title;
+        //    LoadFormInContent(form, formKey);
+        //    this.Text = title;
 
-            Log.writeMessage("AdminAccount OpenForm - End : " + DateTime.Now);
-        }
+        //    Log.writeMessage("AdminAccount OpenForm - End : " + DateTime.Now);
+        //}
 
-        private void FocusFirstField(Form form)
-        {
-            Log.writeMessage("AdminAccount FocusFirstField - Start : " + DateTime.Now);
+        //private void FocusFirstField(Form form)
+        //{
+        //    Log.writeMessage("AdminAccount FocusFirstField - Start : " + DateTime.Now);
 
-            form.BeginInvoke(new Action(() =>
-            {
-                form.SelectNextControl(null, true, true, true, true);
-            }));
+        //    form.BeginInvoke(new Action(() =>
+        //    {
+        //        form.SelectNextControl(null, true, true, true, true);
+        //    }));
 
-            Log.writeMessage("AdminAccount FocusFirstField - End : " + DateTime.Now);
-        }
+        //    Log.writeMessage("AdminAccount FocusFirstField - End : " + DateTime.Now);
+        //}
 
         private void Child_FormClosed(object sender, FormClosedEventArgs e)
         {
@@ -1030,5 +1034,84 @@ namespace PackingApplication
             Log.writeMessage("AdminAccount Windows_DropDownOpened - End : " + DateTime.Now);
         }
 
+        private void AdminAccount_Resize(object sender, EventArgs e)
+        {
+            if (this.WindowState == FormWindowState.Minimized)
+            {
+                wasMinimized = true;
+                return;
+            }
+
+            if (wasMinimized)
+            {
+                wasMinimized = false;
+
+                if (this.IsHandleCreated && !this.IsDisposed)
+                {
+                    this.BeginInvoke(new Action(() =>
+                    {
+                        if (this.IsDisposed)
+                            return;
+
+                        Form activeForm = this.ActiveMdiChild;
+
+                        if (activeForm != null && !activeForm.IsDisposed)
+                        {
+                            ClearTextSelection(activeForm);
+                        }
+
+                        this.Invalidate(true);
+                        this.Update();
+                    }));
+                }
+            }
+        }
+
+        private void ClearTextSelection(Control parent)
+        {
+            foreach (Control ctrl in parent.Controls)
+            {
+                if (ctrl is TextBoxBase textBox)
+                {
+                    if (textBox.SelectionLength > 0)
+                    {
+                        textBox.SelectionLength = 0;
+                    }
+                }
+                else if (ctrl is ComboBox comboBox)
+                {
+                    if (comboBox.DropDownStyle != ComboBoxStyle.DropDownList &&
+                        comboBox.SelectionLength > 0)
+                    {
+                        comboBox.SelectionLength = 0;
+                    }
+                }
+
+                if (ctrl.HasChildren)
+                {
+                    ClearTextSelection(ctrl);
+                }
+            }
+        }
+
+        private void ChildForm_Activated(object sender, EventArgs e)
+        {
+            Log.writeMessage("AdminAccount ChildForm_Activated - Start : " + DateTime.Now);
+
+            Form childForm = sender as Form;
+
+            if (childForm == null || childForm.IsDisposed)
+                return;
+
+            childForm.BeginInvoke(new Action(() =>
+            {
+                if (childForm.IsDisposed)
+                    return;
+
+                ClearTextSelection(childForm);
+            }));
+
+            Log.writeMessage("AdminAccount ChildForm_Activated - End : " + DateTime.Now);
+        }
     }
 }
