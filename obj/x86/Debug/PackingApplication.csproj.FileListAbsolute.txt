@@ -179,6 +179,7 @@ D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\System
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\System.Text.Json.dll
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\System.Threading.Tasks.Extensions.dll
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\System.ValueTuple.dll
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\Velopack.dll
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\EnvDTE.dll
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\BouncyCastle.Cryptography.xml
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\ICSharpCode.SharpZipLib.pdb
@@ -207,6 +208,7 @@ D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\System
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\System.Text.Json.xml
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\System.Threading.Tasks.Extensions.xml
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\System.ValueTuple.xml
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\Velopack.xml
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\de\Microsoft.ReportViewer.Common.resources.dll
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\es\Microsoft.ReportViewer.Common.resources.dll
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\fr\Microsoft.ReportViewer.Common.resources.dll
@@ -280,5 +282,3 @@ D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Debug\Packin
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Debug\PackingA.5D2CC269.Up2Date
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Debug\PackingApplication.exe
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Debug\PackingApplication.pdb
-D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\Velopack.dll
-D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Debug\Velopack.xml

@@ -726,14 +726,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PackingApplication.exe" size="4199936">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PackingApplication.exe" size="4201472">
       <assemblyIdentity name="PackingApplication" version="1.0.0.0" language="neutral" processorArchitecture="amd64" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>y+UCDCZCiMvJw/wqrEqstvwEByocu8Fmm++H29kd//A=</dsig:DigestValue>
+        <dsig:DigestValue>2EbgDTBHjl9iOrHLJN8MWAvzCzMOoaTSRmT/zuUxWDI=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

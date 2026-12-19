@@ -35,7 +35,7 @@ namespace PackingApplication
             Log.writeMessage("Login - Start : " + DateTime.Now);
 
             InitializeComponent();
-            Shown += Login_Shown;
+            //Shown += Login_Shown;
             getYearList();
             ApplyFonts();
 
@@ -55,24 +55,54 @@ namespace PackingApplication
             Log.writeMessage("Login - End : " + DateTime.Now);
         }
 
+        private static string GetUpdateSource()
+        {
+            try
+            {
+                string file = @"C:\PackingConfig\updatepath.txt";
+
+                if (File.Exists(file))
+                {
+                    string p = File.ReadAllText(file).Trim();
+                    if (p.Length > 0) return p;
+                }
+            }
+            catch { }
+
+            return null;   // no file, or it is empty
+        }
+
         private async void Login_Shown(object sender, EventArgs e)
         {
             try
             {
-                var mgr = new UpdateManager("http://182.70.117.20:54265/Release/");
-                if (!mgr.IsInstalled) return;
+                // Let Velopack tell us whether this is an installed copy (skips Visual Studio runs)
+                if (!new UpdateManager("http://localhost").IsInstalled) return;
 
+                string src = GetUpdateSource();
+                if (src == null)
+                {
+                    MessageBox.Show(
+                         "Update path is not configured.\n" +
+                          @"Please create C:\PackingConfig\updatepath.txt " +
+                          "and put the update folder path in it.",
+                        "Update", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;   // user can still log in
+                }
+
+                var mgr = new UpdateManager(src);
                 var update = await mgr.CheckForUpdatesAsync();
                 if (update == null) return;
 
-                Enabled = false;   // blocks login while updating
+                Enabled = false;
                 await mgr.DownloadUpdatesAsync(update);
                 mgr.ApplyUpdatesAndRestart(update);
             }
             catch (Exception ex)
             {
                 Enabled = true;
-                MessageBox.Show("Update failed: " + ex.Message);
+                Log.writeMessage("Update failed : " + ex.ToString());
+                MessageBox.Show("Update check failed: " + ex.Message);
             }
         }
 

@@ -15,7 +15,7 @@ namespace PackingApplication
         [STAThread]
         static void Main()
         {
-            VelopackApp.Build().Run();
+            //VelopackApp.Build().Run();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new Login());

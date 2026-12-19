@@ -144,3 +144,4 @@ D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\SixL
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\Velopack.xml
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\bin\x86\Release\de\PdfSharpCore.resources.dll
 D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Release\PackingApplication.PrintSlip.resources
+D:\Kirti\Beekaylon\API\WindowApplication\PackingApplication\obj\x86\Release\PackingApplication.exe.config

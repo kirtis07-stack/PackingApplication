@@ -45,6 +45,7 @@ namespace PackingApplication
 
             InitializeComponent();
             this.Resize += AdminAccount_Resize;
+            this.SizeChanged += AdminAccount_SizeChanged;
             this.Text = "Packing";
 
             headerPanel = new Panel
@@ -523,8 +524,9 @@ namespace PackingApplication
                 activeChild = existing;
                 existing.WindowState = FormWindowState.Normal;
                 existing.Show();
-                existing.BringToFront();
                 existing.Activate();
+                existing.BringToFront();
+
                 if (existing is PrintSlip printSlip)
                 {
                     printSlip.SetPackingType();
@@ -561,6 +563,15 @@ namespace PackingApplication
             // Handle removal on close
             child.FormClosed += Child_FormClosed;
             child.Activated += ChildForm_Activated;
+            child.SizeChanged += (s, e) =>
+            {
+                var f = (Form)s;
+                if (f.WindowState != FormWindowState.Minimized && !f.IsDisposed)
+                    f.BeginInvoke(new Action(() =>
+                    {
+                        if (!f.IsDisposed) ClearSelections(f);
+                    }));
+            };
             child.Show();
             child.BringToFront();
 
@@ -1109,9 +1120,48 @@ namespace PackingApplication
                     return;
 
                 ClearTextSelection(childForm);
+                ClearSelections(childForm);
             }));
 
             Log.writeMessage("AdminAccount ChildForm_Activated - End : " + DateTime.Now);
+        }
+
+        private void ClearSelections(Control parent)
+        {
+            foreach (Control c in parent.Controls)
+            {
+                if (c is DataGridView dgv)
+                {
+                    if (!dgv.IsCurrentCellInEditMode)
+                    {
+                        dgv.ClearSelection();
+                        dgv.CurrentCell = null;
+                    }
+                }
+                else if (c is ComboBox cb)
+                    cb.SelectionLength = 0;
+                else if (c is TextBoxBase tb)
+                    tb.SelectionLength = 0;
+
+                if (c.HasChildren)
+                    ClearSelections(c);
+            }
+        }
+
+        private void AdminAccount_SizeChanged(object sender, EventArgs e)
+        {
+            // BeginInvoke runs this after the layout finishes,
+            // otherwise Windows re-applies the selection afterwards
+            //this.BeginInvoke((Action)(() => ClearSelections(this)));
+            if (this.WindowState == FormWindowState.Minimized)
+                return;
+
+            this.BeginInvoke((Action)(() =>
+            {
+                foreach (Form child in this.MdiChildren)
+                    if (!child.IsDisposed)
+                        ClearSelections(child);
+            }));
         }
     }
 }
