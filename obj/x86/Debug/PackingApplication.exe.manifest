@@ -726,14 +726,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PackingApplication.exe" size="4201472">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PackingApplication.exe" size="4202496">
       <assemblyIdentity name="PackingApplication" version="1.0.0.0" language="neutral" processorArchitecture="amd64" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>2EbgDTBHjl9iOrHLJN8MWAvzCzMOoaTSRmT/zuUxWDI=</dsig:DigestValue>
+        <dsig:DigestValue>YuLsZ+Xx3yNC0nw12H3B4MBumvkacdDOBW0uOJGU+Bs=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -983,7 +983,7 @@
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-      <dsig:DigestValue>zFEQtQjTlb59eYuiTyeujSf9vAS9xpfVbuajLwWn4A4=</dsig:DigestValue>
+      <dsig:DigestValue>4UbhWSYyD4IprITM1K5XdifSvrMhjDaIvZ7r3UAe7Qo=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Resources\icons8-trash-24.png" size="174">

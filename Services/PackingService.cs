@@ -200,5 +200,14 @@ namespace PackingApplication.Services
             Log.writeMessage("UpdatePrintingOptions : " + getProdResponse);
             return JsonConvert.DeserializeObject<int>(getProdResponse.ResponseBody);
         }
+
+        public async Task<decimal> GetProducedQtyByLotIdandSaleOrderItemId(int lotId, long saleOrderItemId)
+        {
+            var getPackingResponse = await method.GetCallApi(packingURL + "Production/GetProducedQtyByLotIdandSaleOrderItemId?lotId=" + lotId + "&saleOrderItemId=" + saleOrderItemId);
+            if (string.IsNullOrWhiteSpace(getPackingResponse))
+                return 0;              // handle empty response
+            var getPacking = JsonConvert.DeserializeObject<decimal>(getPackingResponse);             // handle null JSON
+            return getPacking;
+        }
     }
 }

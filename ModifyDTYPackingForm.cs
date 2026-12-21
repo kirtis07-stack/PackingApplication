@@ -1093,6 +1093,8 @@ namespace PackingApplication
                         lotsDetailsList = new List<LotsDetailsResponse>();
                         productionRequest.ProductionDate = dateTimePicker1.Value;
                         lotsDetailsList = _productionService.getLotsDetailsByLotsIdAndProductionDate(selectedLotId, productionRequest.ProductionDate).Result;
+                        decimal producedQty = _packingService.GetProducedQtyByLotIdandSaleOrderItemId(selectedLotId, productionRequest.SaleOrderItemsId).Result;
+                        totalProdQty = producedQty;
                         if (lotsDetailsList.Count > 0)
                         {
                             rowMaterial.Columns.Clear();
@@ -2695,21 +2697,21 @@ namespace PackingApplication
             balanceQty = totalSOQty - totalProdQty;
 
             // 2. Sale Order Production Balance Qty
-            decimal newBalanceQty;
+            decimal newBalanceQty = balanceQty - net;
 
-            if (balanceQty < 0)
-            {
-                newBalanceQty = -(Math.Abs(balanceQty) - net);
-            }
-            else
-            {
-                newBalanceQty = balanceQty - net;
-            }
+            //if (balanceQty < 0)
+            //{
+            //    newBalanceQty = -(Math.Abs(balanceQty) - net);
+            //}
+            //else
+            //{
+            //    newBalanceQty = balanceQty - net;
+            //}
 
             if (newBalanceQty < 0)
             {
                 warningMessage.AppendLine(
-                    "Sale Order :" + selectedSONumber + " | Exceed Qty: " + Math.Abs(newBalanceQty));
+                    $"Sale Order : {selectedSONumber} | Exceed Qty: {(newBalanceQty):F3}");
             }
 
             // Show all warnings in one popup
