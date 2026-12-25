@@ -3295,14 +3295,14 @@ namespace PackingApplication
 
             if (_productionId > 0)
             {
-                slipRequest.ProductionId = _productionId;
+                slipRequest.ProductionId = _productionId.ToString();
                 //call ssrs report to print
                 string reportpathlink = reportPath + "/BCF";
                 string format = "PDF";
 
                 //set params
-                string productionId = _productionId.ToString();
-                string url = $"{reportServer}?{reportpathlink}&rs:Format={format}" + $"&ProductionId={productionId}&StartDate:null=true&EndDate:null=true";
+                string productionId = "," + _productionId.ToString() + ",";
+                string url = $"{reportServer}?{reportpathlink}&rs:Format={format}" + $"&ProductionId={productionId}";
 
                 try
                 {

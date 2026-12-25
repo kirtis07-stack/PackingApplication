@@ -81,7 +81,7 @@ namespace PackingApplication.Models.RequestEntities
     public class ProductionPrintSlipRequest
     {
         public int SlipId { get; set; }
-        public long ProductionId { get; set; }
+        public string ProductionId { get; set; }
         public int UserId { get; set; }
         public DateTime PrintDate { get; set; }
     }

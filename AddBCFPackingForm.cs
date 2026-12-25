@@ -3404,7 +3404,7 @@ namespace PackingApplication
             result = _packingService.AddUpdatePOYPacking(0, productionRequest);
             if (result != null && result.ProductionId > 0)
             {
-                slipRequest.ProductionId = result.ProductionId;
+                slipRequest.ProductionId = result.ProductionId.ToString();
                 submit.Enabled = true;
                 saveprint.Enabled = true;
                 ShowCustomMessage(result.BoxNoFmtd);
@@ -3433,8 +3433,8 @@ namespace PackingApplication
                     string format = "PDF";
 
                     //set params
-                    string productionId = result.ProductionId.ToString();
-                    string url = $"{reportServer}?{reportpathlink}&rs:Format={format}" + $"&ProductionId={productionId}&StartDate:null=true&EndDate:null=true";
+                    string productionId = "," + result.ProductionId.ToString() + ",";
+                    string url = $"{reportServer}?{reportpathlink}&rs:Format={format}" + $"&ProductionId={productionId}";
 
                     try
                     {

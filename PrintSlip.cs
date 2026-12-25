@@ -315,7 +315,7 @@ namespace PackingApplication
             if (typedText.Length >= 2)
             {
                 //DeptList.Items.Clear();
-                packingType = packingType == "CablingHeatSet" ? "CHS" : null;
+                packingType = packingType == "CablingHeatSet" ? "CHS" : packingType;
                 var deptList = _masterService.GetDepartmentList(packingType, typedText, null).Result.OrderBy(x => x.SubDepartmentName).ToList();
 
                 deptList.Insert(0, new SubDepartmentResponse { SubDepartmentId = 0, SubDepartmentName = "Select SubDept" });
@@ -950,11 +950,11 @@ namespace PackingApplication
 
                 if (isChecked)
                 {
-                    long productionId = Convert.ToInt64(
+                    long productionsId = Convert.ToInt64(
                         row.Cells["ProductionId"].Value
                     );
 
-                    selectedProductionIds.Add(productionId);
+                    selectedProductionIds.Add(productionsId);
                 }
             }
 
@@ -979,16 +979,16 @@ namespace PackingApplication
             int response = _packingService.UpdatePrintingOptions(optionsRequest);
 
             //string ids = string.Join(",", selectedProductionIds);
-            foreach (var item in selectedProductionIds)
-            {
-                slipRequest.ProductionId = item;
+            //foreach (var item in selectedProductionIds)
+            //{
+                slipRequest.ProductionId = "," + optionsRequest.ProductionId + ",";
                 //call ssrs report to print
                 string reportpathlink = reportPath + "/" + packingType;
                 string format = "PDF";
 
                 //set params
-                string productionId = item.ToString();
-                string url = $"{reportServer}?{reportpathlink}&rs:Format={format}" + $"&ProductionId={productionId}&StartDate:null=true&EndDate:null=true";
+                string productionId = slipRequest.ProductionId;
+                string url = $"{reportServer}?{reportpathlink}&rs:Format={format}" + $"&ProductionId={productionId}";
 
                 try
                 {
@@ -1047,7 +1047,7 @@ namespace PackingApplication
                 {
                     MessageBox.Show("Unexpected printing error.\n" + ex.Message);
                 }
-            }
+            //}
 
             Log.writeMessage("PrintSlip btnPrint_Click - End : " + DateTime.Now);
         }
@@ -1117,11 +1117,11 @@ namespace PackingApplication
 
                 if (isChecked)
                 {
-                    long productionId = Convert.ToInt64(
+                    long productionsId = Convert.ToInt64(
                         row.Cells["ProductionId"].Value
                     );
 
-                    selectedProductionIds.Add(productionId);
+                    selectedProductionIds.Add(productionsId);
                 }
             }
 
@@ -1132,16 +1132,16 @@ namespace PackingApplication
             }
             List<byte[]> pdfFiles = new List<byte[]>();
 
-            foreach (var item in selectedProductionIds)
-            {
-                slipRequest.ProductionId = item;
+            //foreach (var item in selectedProductionIds)
+            //{
+                slipRequest.ProductionId = "," + string.Join(",", selectedProductionIds) + ",";
                 //call ssrs report to print
                 string reportpathlink = reportPath + "/" + packingType;
                 string format = "PDF";
 
                 //set params
-                string productionId = item.ToString();
-                string url = $"{reportServer}?{reportpathlink}&rs:Format={format}" + $"&ProductionId={productionId}&StartDate:null=true&EndDate:null=true";
+                string productionId = "," + string.Join(",", selectedProductionIds) + ",";
+                string url = $"{reportServer}?{reportpathlink}&rs:Format={format}" + $"&ProductionId={productionId}";
 
                 try
                 {
@@ -1158,7 +1158,7 @@ namespace PackingApplication
                 {
                     MessageBox.Show("Exception\n" + ex.Message);
                 }
-            }
+            //}
 
             using (PdfSharpCore.Pdf.PdfDocument mergedPdf = new PdfSharpCore.Pdf.PdfDocument())
             {
